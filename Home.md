@@ -11,6 +11,5 @@
 ## 📝 개념 정리 &nbsp; (Study note)
 
 ### \<Django 개발 환경 구성하기\>
-### [Chapter 01](https://github.com/seohyeon2/My-Travel-Web/wiki/Chap01)
-### [Chapter 02](https://github.com/seohyeon2/My-Travel-Web/wiki/Chap02)
-### [Chapter 03](https://github.com/seohyeon2/My-Travel-Web/wiki/Chap03)
+### [Chapter 01](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_01)
+### [Chapter 02](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_02)
