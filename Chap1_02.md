@@ -103,7 +103,7 @@ Costaurant(프로젝트명)/ # Project Root(최상위 디렉토리)
 
 <br>      
 
-#### 새로운 URL 처리  
+#### 새로운 URL 처리  (hello print)
 1️⃣ VSCode로 프로젝트를 열어 앱폴더의 urls.py 로 이동   
 2️⃣ 모듈 추가
 ```
@@ -132,10 +132,95 @@ def index(request):
     return HttpResponse("<h2>hello, Django!</h2>")
 
 ```
+
+<br>
+<br>
+
+#### 공식문서 코드
+* 위의 코드와 다른 점은 'path('', views.index, name='index')' 를 이렇게 설정함
+
+```
+#costaurant/urls.py
+
+from django.contrib import admin
+from django.urls import path,include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('foods/',include('foods.urls')),
+]
+```
+```
+#costaurant/foods/urls.py
+﻿
+from django.contrib import admin
+from django.urls import path
+from . import views
+
+urlpatterns = [
+     path('', views.index, name='index')
+]
+```
+```
+#costaurant/foods/views.py 
+﻿
+from django.shortcuts import render
+from django.http import HttpResponse
+
+def index(request):
+    return HttpResponse("<h2>Hello, Django!</h2>")
+```
+
+<br>
+<br>
+
+#### 공식문서 코드와 강의 코드의 차이점
+* url이 다름   
+ㄴ 공식문서 코드 사용 시 'http://127.0.0.1:8000/foods/'까지 써줘야 오류페이지(404)가 안 뜸, 뒤에 index 쓰면 오류   
+ㄴ 강의 코드 사용 시 'http://127.0.0.1:8000/foods/index'까지 써줘야 오류페이지(404)가 안 뜸 , 뒤에 index 안 쓰면 오류
+
 <br>
 
 ---------------------
 
 <br>
 
-#### 커맨드 라인 더 편하게 사용하기   
+#### render() 알아보기
+* render( request, template_name, context=None, context_type=None, status=None, using=None )
+* render 함수는 인자로 주어진 템플릿을 사전형(dict) 인자인 context와 결합해서 렌더링을 거친 다음 HttpResponse 객체로 반환하는 함수     
+ㄴ 쉽게 말하면 인자로 넘겨주는 템플릿과 context 데이터를 합쳐서 HttpResponse 객체로 돌려주는 함수   
+* 필수 인자(request, template_name)   
+ㄴ request : 데이터를 요청한 요청 객체를 넘겨줌    
+ㄴ template_name : 렌더링에 사용할 대상 템플릿을 명시
+* 선택 인자(context, context_type, status, using)      
+ㄴ context : 템플릿에 추가할 값들이 들어 있는 사전형 인자로 기본값은 None    
+ㄴ content_type : 결과로 만들어 내는 문서의 유형, 기본값은 'text/html' 즉 HTML 웹 페이지    
+ㄴ status : 상태 코드(Status Code) 값이며 기본값은 200(성공), 상태 코드는 클라이언트의 요청이 성공적으로 처리되었는지에 대한 정보를 주는 코드    
+ㄴ using : 템플릿을 렌더하는 템플릿 엔진을 지정할 수 있는 인자, 원하는 경우 다른 템플릿 엔진을 사용하여 템플릿을 렌더링할 수 있음
+
+<br>
+
+---------------------
+
+<br>
+
+#### MVC 아키텍처와 MVT 아키텍처
+1️⃣ MVT 구조 (MVC 구조를 기반으로 만들어짐)   
+* Model : 데이터 구조를 만들고 데이터베이스와의 소통을 담당 
+* View : 로직을 담당, Model과 Template 사이 연결, 요청이 들어오면 응답을 해주는 역할
+* Template : 화면 구성 담당, 매번 바뀌는 동적인 화면을 구성  
+
+2️⃣ 차이점
+```
+MVC 구조           MVT 구조 (Django)
+Model       ->    Model
+View        ->    Template
+Controller  ->    View
+```
+3️⃣ Django가 MVT 라는 구조를 만든 이유
+* 기존 MVC 아키텍처에서는 Controller가 중심에서 모든 요청을 맡아 처리
+* MVT 아키텍처에서는 실제로 요청을 받아들이는 부분, 즉 기존의 MVC의 Controller가 했던 역할의 일부를 분리해서 Django 프레임워크가 직접 처리함
+* 덕분에 개발자는 서비스에 중요한 Model, View, Template에 집중하고 나머지 모든 부분은 Django 프레임워크에 맡겨서 훨씬 편리하고 빠르게 개발할 수 있음
+* 이와 같은 개발의 간편함이 Django 프레임워크가 MVT 아키텍처를 통해 추구하고자 하는 것  
+
+<br>
