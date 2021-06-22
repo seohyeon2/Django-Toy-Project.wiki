@@ -1,0 +1,134 @@
+✓ 배운 내용
+-------------------
+### 01. Django 개발 환경 구성하기
+
+<br>
+
+#### Django 개발 환경
+* python 3.9.5 ver 사용
+* Django 
+* Visual Studio Code 사용 (코드 작성용)
+* Homebrew 사용 (pyenv 등 설치용)
+* pyenv 사용 (파이썬 버전설치 및 관리용)
+* pyenv-virtualenv 사용 (가상 환경 구성 및 파이썬 패키지 관리용)   
+
+<br>
+
+---------------------
+
+<br>      
+
+#### 개발 환경 구성 순서
+1️⃣ 터미널에서 바로 Visual Studio Code 열 수 있게 설정
+
+1. 명령 팔레트 열기 (Command + Shift + p )   
+2. 검색창에 Shell Command install 'code' command in PATH 입력 후 클릭해서 설치   
+ㄴ 터미널에서 열고 싶은 폴더로 이동 후 아래 명령어 입력 하면 Visual Studio Code에서 폴더 열림    
+ㄴ 명령어로 열지 않을 땐 직접 Open Folder 해서 열어주기  
+```
+~ % code . 
+```
+
+<br>
+<br>
+
+2️⃣ Homebrew 설치
+1. [Homebrew](https://brew.sh/index_ko) 홈페이지 지시에 따라 설치
+2. 아래 명령어로 설치 완료 확인
+```
+~ % brew --version
+```
+
+<br>
+<br>
+
+3️⃣ Homebrew로 pyenv 설치하기
+1. brew install {패키지명} 을 통해 pyenv와 pyenv-virtualenv 설치   
+```
+~ % brew install pyenv
+~ % brew install pyenv-virtualenv 
+```
+
+<br>
+<br>
+
+4️⃣ pyenv를 이용해서 python 설치하기   
+1. pyenv로 설치 할 수 있는 python 버전 보기 
+```
+~ % pyenv install --list
+```
+2. pyenv install {파이썬 버전}으로 python 설치하기 
+```
+~ % pyenv install 3.9.5
+```
+3. 설치 확인을 위한 python 버전 확인하기
+ㄴ versions는 모든 버전 확인, version은 사용하고 있는 버전만 확인 
+```
+~ % pyenv versions
+```
+
+<br>
+<br>
+
+5️⃣ python 가상 환경 구성 및 적용하기
+1. pyenv virtualenv {파이썬 버전} {가상 환경 이름)으로 가상 환경 생성하기
+ㄴ 생성된 가상 환경을 삭제하고 싶으면 터미널에 'pyenv uninstall {가상 환경 이름}' 입력
+```
+~ % pyenv virtualenv 3.9.5 Django-envs
+```
+2. 가상 환경을 적용하고 싶은 폴더로 가서 Local로 적용하기
+ㄴ global 가상 환경 : 시스템 전역에 적용하는 환경, global을 가상 환경을 적용하면 따로 지정하지 않아도 기본적으로 global 환경사용
+ㄴ global 적용 명령어 : 'pyenv global {가상 환경 이름}' 
+ㄴ local 가상 환경 : 특정 디렉토리 내부에서만 적용되는 환경, global 환경이 지정되어 있더라도 local 환경이 적용됨 
+ㄴ local 적용 명령어 : 'pyenv local {가상 환경 이름}' 
+```
+~ % pyenv local django-envs
+```
+
+<br>
+<br>
+
+6️⃣ Django 설치하기
+1. 가상 환경이 적용된 폴더 위치에서 아래 명령어 입력
+ㄴ pip로 잘 설치가 안되면 관련 이슈 확인
+ㄴWARNING: ~ 'pip install --upgrade pip' command. 무시해도 됨 
+```
+~ % pip install django==3.2.3
+```
+2. 설치 확인을 위한 django 버전 확인하기
+```
+~ % django-admin --version
+```
+3. 설치되어 있는 python 패키지 목록 보기
+```
+~ % pip list
+```
+
+<br>
+
+---------------------
+
+<br>      
+
+
+#### VSCode 더 편하게 사용할 수 있는 확장 프로그램   
+* Python Extension : 파이썬 문법에 맞는 하이라이팅과 자동 완성 지원   
+* Django Extension : Django 템플릿 언어에 맞는 하이라이팅과 자동 완성 지원   
+* viscose-icons : VSCode 왼쪽 트리 구조의 파일들을 각 언어에 맞는 이쁜 아이콘으로 바꿔줌
+* indent-rainbow : 들여쓰기를 여러 가지 색으로 구분지어 알아보기 쉽게 해줌
+* Bracket Pair Colorizer 2 : 짝이 맞는 괄호를 색별로 구분 해줌
+
+<br>
+
+---------------------
+
+<br>      
+
+
+#### VSCode에서 파이썬 버전 선택하는 법   
+1. VSCode 화면의 왼쪽 하단에 현재 적용된 파이썬 환경이 표시되어 있음  
+2. cmd + p 를 눌러 명령 팔레트 실행 
+3. Python: Select Interpreter를 선택 한 다음 원하는 파이썬 환경을 선택
+
+<br>
+<br>
