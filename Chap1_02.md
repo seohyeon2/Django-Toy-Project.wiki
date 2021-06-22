@@ -55,6 +55,33 @@
 <br> 
 
 #### Django 프로젝트 구조 알아보기
+<img src="https://github.com/seohyeon2/Django-Toy-Project/blob/master/wiki_img/chap1_02_01.jpeg" width="300" height="400">
+<br>  
+
+```
+Costaurant(프로젝트명)/ # Project Root(최상위 디렉토리)  
+    manage.py
+    db.sqlit3
+    Costaurant(프로젝트명)/ # Project App
+        __init__.py
+        settings.py
+        urls.py
+        wsgi.py
+```
+* Project Root(최상위 디렉토리) : 프로젝트 전체 파일이 들어 있는 디렉토리
+* manage.py : 하나의 Django 프로젝트를 생성하면 자동으로 만들어지는 프로젝트 관리를 위한 명령 유틸리티   
+ㄴ Django 앱을 만들거나, 데이터베이스 관련 기능을 수행하거나, 개발 서버를 실행하는 등의 여러기능을 실행 가능   
+ㄴ manage.py와 거의 동일한 기능을 하는 것으로 django-admin이 있음   
+ㄴ 실제로 manage.py는 django-admin을 감싸서 구현한 형태로 생성한 프로젝트에 대해 설정을 해주는 몇 가지 기능이 더 들어 있는 것   
+ㄴ [참고문서](https://docs.djangoproject.com/en/2.2/ref/django-admin/)   
+* db.sqlit3 : Django 프로젝트의 데이터베이스 파일
+* Project App : Django 프로젝트를 위한 여러 파일이 담겨 있는 디렉토리
+* __init__.py : __init__.py 파일이 포함된 디렉토리를 Python의 패키지로 인식하게끔 하기 위해서 사용   
+ㄴ python 3.3 이후 버전부터는 이 파일이 없어도 패키지로 인식되지만 하위 버전 호환을 위해 작성해 주는 것이 좋음   
+* settings.py : Django 프로젝트의 여러 가지 설정을 담고 있는 파일   
+* urls.py : Django 프로젝트로 들어온 url을 보고 알맞은 로직(View)으로 연결해주는 역할을 하는 파일   
+ㄴ Django 프로젝트의 목차 같은 역할을 함    
+* wsgi.py : 웹 서버와 Django 어플리케이션을 연결해주는 역할을 함   
 
 
 
