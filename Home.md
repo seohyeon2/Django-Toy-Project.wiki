@@ -13,3 +13,5 @@
 ### \<Django 개발 환경 구성하기\>
 ### [Chapter 01](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_01)
 ### [Chapter 02](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_02)
+
+계속 정리 예정
