@@ -87,3 +87,81 @@ ex)
 
 <br> 
 
+#### 중복되는 템플릿 코드 없애기
+1️⃣ 중복되는 코드를 따로 파일(부모 템플릿)을 생성해 넣어주기   
+
+<br>
+
+2️⃣ 자식 템플릿에서 코드를 넣을 부분을 {% block %} 으로 지정
+```
+{% block 이름 %}
+{% endblock 이름 %}
+```    
+
+<br>
+
+3️⃣ 자식 템플릿에서 부모 템플릿 상속받기
+```
+{% extends '부모 템플릿 경로' %}
+{% load static %}
+```
+
+<br>
+
+4️⃣ 부모 템플릿에서 {% block %} 처리한 부분 채우기
+```
+{% block 이름 %} 
+  # 코드 작성
+(% endblock 이름 %} 
+```
+
+<br>
+
+---------------------
+
+<br> 
+
+#### 현재 날짜 가져오기
+1️⃣ 날짜 데이터 생성을 위해 모듈 추가    
+```
+from datetime import datetime
+```   
+<br>
+
+2️⃣ 날짜 가져와 변수에 담기
+```
+today = datetime.today().date() # datetime.today() 까지만 하면 시간도 출력 됨
+contact = {"date":today}
+```    
+
+<br>
+
+3️⃣ render로 전달하기
+```
+# 프로젝트/앱/views.py
+
+from django.shortcuts import render
+from datetime import datetime
+
+def index(request):
+    today = datetime.today().date()
+    contact = {"date":today}
+    return render(request, 'menus/index.html',context=context)
+```
+
+<br>
+
+4️⃣ render로 전달받은 데이터 적용하기(템플릿변수 사용)
+```
+#menus/templates/menus/index.html
+
+{% block date-block %} 
+  <div>{{date}}</div>
+(% endblock date-block %} 
+```
+
+<br>
+<br>
+
+#### Datetime 모듈 더알아보기
+* [공식 문서](https://docs.python.org/3/library/datetime.html)
