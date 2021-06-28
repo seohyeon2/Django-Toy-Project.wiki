@@ -277,6 +277,8 @@ admin.site.register(클래스)
 * 소스 코드안에 데이터가 직접 입력되어 있는 코딩 형태
 * 데이터 유실 위험 & 유지보수 어려움
 
+<br>
+<br>
 
 #### 하드코딩 없애보기
 1️⃣ 데이터베이스 안에 있는 데이터 보내주기
@@ -316,3 +318,54 @@ def index(request):
 ...
 ```
 
+<br>
+<br>
+
+#### 더 간단하게 나타내보기
+1️⃣ urls.py 수정
+```
+# 프로젝트/앱이름/urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('menu/', views.index),
+    path('menu/<int:pk>/', views.food_detail),
+]
+```
+
+2️⃣ views.py 수정
+```
+# 프로젝트/앱이름/views.py
+
+from .models import Menu
+
+def food_detail(request, pk):
+    context = dict()
+    menu = Menu.objects.get(id=pk)
+    context["menu"] = menu
+    return render(request, 'foods/detail.html', context=context)
+```
+
+<br>
+
+3️⃣ index.html 수정
+```
+# 프로젝트/앱이름/templates/앱이름/index.html
+
+...
+{% block food-container %}
+  {% for menu in menus %}
+    <div class="food">
+      <img src={% get_static_prefix %}{{menu.img_path}} width="300" height="200" />
+      <div class="info">
+        <h3>{{menu.name}}</h3>
+        <P>{{menu.description}}</p>
+        <a href="menu.id">메뉴 보기</a>
+      </div>
+    </div>
+  {% endfor %}
+{% endblock food-container %}
+...
+```
