@@ -14,5 +14,7 @@
 ### [Chapter 01](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_01)
 ### [Chapter 02](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_02)
 ### [Chapter 03](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_03)
+### [Chapter 04](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_04)
+### [Chapter 05](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap1_05)
 
 계속 정리 예정
