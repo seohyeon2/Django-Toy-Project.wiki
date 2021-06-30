@@ -158,6 +158,9 @@
 ```
 
 <br>
+
+-------------------------------------------------------------
+
 <br>
 
 #### Form 처리 과정
@@ -169,9 +172,6 @@
 6️⃣ 작업이 끝나면 서버가 클라이언트에게 새로운 페이지로 안내함      
 
 <br>
-
--------------------------------------------------------------
-
 <br>
 
 #### Django에서 Form 구현 (form 처리 1단게)
@@ -200,7 +200,7 @@ class PostForm(forms.Form): # 폼 사용을 위해 상속 받아야 함
 
 3️⃣ urls.py 작성
 ```
-#프로젝트/posts/urls.py
+# 프로젝트/posts/urls.py
 
 from django.urls import path
 from . import views
@@ -245,7 +245,7 @@ def post_create(request):
 
 1️⃣ Post 방식으로 바꿔주기
 ```
-#templates/posts/post_form.html
+# templates/posts/post_form.html
 
 <form method="post">{% csrf_token %} # csrf : 크로스 사이트 요청 위조를 방지하기 위해 사용
     {{form.as_ul}}
@@ -260,7 +260,7 @@ def post_create(request):
 
 1️⃣ views.py 변경
 ```
-#프로젝트/posts/views.py
+# 프로젝트/posts/views.py
 
 from django.shortcuts import render, redirect
 
@@ -289,7 +289,7 @@ def post_create(request):
 #### 모델 폼(Model Form) 사용해보기
 1️⃣ forms.py 수정
 ```
-#프로젝트/posts/forms.py
+# 프로젝트/posts/forms.py
 
 from django import forms
 from .models import Post # 모델 가져오기
@@ -305,7 +305,7 @@ class PostForm(forms.ModelForm): # ModelForm 상속받기
 
 2️⃣ views.py도 모델 폼에 맞게 수정
 ```
-#프로젝트/posts/views.py
+# 프로젝트/posts/views.py
 
 def post_create(request):
     if request.method == 'POST':
@@ -329,25 +329,17 @@ def post_create(request):
 ```
 ex) 같은 제목은 저장 못하게 하기
 
-#프로젝트/posts/models.py
-class Post(models.Model):
-    title = models.CharField(max_length=50, unique=True)
+-------------------------------------------------------------
 
-```
+# 프로젝트/posts/models.py
 
-<br>
-
-1️⃣ field 인자로 유효성 검증하기
-```
-ex) 같은 제목은 저장 못하게 하기
-
-#프로젝트/posts/models.py
 class Post(models.Model):
     title = models.CharField(max_length=50, unique=True, error_messages={'unique': '이미 있는 제목이네요!'})
 
+-------------------------------------------------------------
 
 # 데이터는 바로 저장하게 하지 말고 is_valid 함수를 이용해 유효성 검증 거친 후 저장시키기
-#프로젝트/posts/viess.py
+# 프로젝트/posts/viess.py
 def post_create(request):
     if request.method == 'POST':
         post_form = PostForm(request.POST)
@@ -371,7 +363,9 @@ def post_create(request):
 ```
 ex) 지정한 글자보다 적을 경우 에러 내기
 
-#프로젝트/posts/models.py
+-------------------------------------------------------------
+
+# 프로젝트/posts/models.py
 
 from django.db import models
 from django.core.validators import MinLengthValidator
@@ -386,3 +380,30 @@ class Post(models.Model):
 ```
 
 <br>
+
+3️⃣ 사용자 정의 유효성 검증하기
+```
+ex) 제목에 '@' 안들어가게 하기
+
+-------------------------------------------------------------
+
+# 프로젝트/posts/validators.py 생성
+
+from django.core.exceptions import ValidationError
+
+def validate_symbols(value):
+    if('@' in value) or ('#' in value):
+        raise ValidationError('"@"와 "#"은 포함될 수 없습니다.', code='symbol-err')
+
+-------------------------------------------------------------
+
+# 프로젝트/posts/models.py
+
+from .validators import validate_symbols # 만든 모듈 추가
+
+class Post(models.Model):
+    content = models.TextField(validators=[
+        MinLengthValidator(10, '너무 짧군요! 10자 이상 적어주세요.'),
+        validate_symbols
+    ])
+```
