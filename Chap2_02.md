@@ -323,7 +323,7 @@ def post_create(request):
 
 <br>
 
-#### 데이터 유효성 검증하기
+#### Model에서 데이터 유효성 검증하기
 
 1️⃣ field 인자로 유효성 검증하기
 ```
@@ -407,3 +407,113 @@ class Post(models.Model):
         validate_symbols
     ])
 ```
+
+<br>
+<br>
+
+#### Form에서 유효성 검증하기
+
+1️⃣ field 인자로 유효성 검증하기 (데이터와 동일)
+```
+ex) 제목에 '@' 안들어가게 하기
+
+-------------------------------------------------------------
+
+# 프로젝트/posts/forms.py
+
+from .validators import validate_symbols
+
+class PostForm(forms.ModelForm):
+    memo = forms.CharField(max_length=80, validators=[validate_symbols])
+
+    class Meta:
+        model = Post
+        fields = ['title', 'content']
+```
+
+<br>
+
+2️⃣ clean_filed name 사용하기
+
+```
+ex) 제목에 '*' 안들어가게 하기
+
+-------------------------------------------------------------
+
+# 프로젝트/posts/forms.py
+
+from django.core.exceptions import ValidationError
+
+class PostForm(forms.ModelForm):
+
+    def clean_title(self):
+        title = self.cleaned_data['title']
+        if '*' in title : 
+           raise ValidationError('*는 포함될 수 없습니다.')
+        return title
+```
+
+<br>
+
+-------------------------------------------------------------
+
+<br>
+
+#### 폼을 커스텀해서 사용해보기 
+
+```
+
+# 프로젝트/posts/forms.py
+
+from django import forms
+from django.core.exceptions import ValidationError
+from .models import Post
+
+class PostForm(forms.ModelForm):
+
+    class Meta:
+        model = Post
+        fields = ['title', 'content']
+        widgets = {
+            'title': forms.TextInput(attrs={
+                    'class': 'title',
+                    'placeholder': '제목을 입력하세요'}),
+            'content': forms.Textarea(attrs={
+                    'placeholder': '내용을 입력하세요'})}
+
+    def clean_title(self):
+        title = self.cleaned_data['title']
+        if '*' in title:
+            raise ValidationError('* 는 포함될 수 없습니다.')
+        return title
+
+-------------------------------------------------------------
+
+# 프로젝트/posts/templates/posts/post_form.html
+
+# 베이스가 되는 html과 css 추가해주기 
+{% extends './base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'posts/css/post_form.css' %}">
+{% endblock css %}
+   ...
+        <div class="editor">
+            <p>{{form.title}}</p>
+            {% for error in form.title.errors %}
+                <p class="error">{{error}}</p>
+            {% endfor %}
+            <p>{{form.content}}</p>
+            {% for error in form.content.errors %}
+                <p class="error">{{error}}</p>
+            {% endfor %}
+        </div>
+  
+  ...
+{% endblock content %}
+```
+
+<br>
+
+
