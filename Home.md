@@ -21,5 +21,6 @@
 
 ### \< Django CRUD \>
 ### [Chapter 01](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_01)
+### [Chapter 02](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_02)
 
 계속 정리 예정
