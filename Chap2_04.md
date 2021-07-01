@@ -321,16 +321,17 @@ urlpatterns = [
 ```
 # 프로젝트/posts/views.py
 
-from django.shortcuts import render, redirect, get_object_or_404
-from django.core.paginator import Paginator
-from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+from django.views.generic import (
+    CreateView, ListView, DetailView, UpdateView, DeleteView, RedirectView
+)
 from django.urls import reverse
 from .models import Post
 from .forms import PostForm
 
-def index(request):
-    return redirect('post-list')
-
+#def index(request):
+#    return redirect('post-list')
+class IndexRedirectView(RedirectView):
+    pattern_name = 'post-list' # edirection할 이름 적어주기
 
 class PostListView(ListView):
     # model은 사용할 모델 이름 적어주는 곳
@@ -376,7 +377,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-	path('', views.index, name='index'),
+	path('', views.IndexRedirectView,as_view(), name='index'),
 	path('posts/', views.PostListView.as_view(), name='post-list'),
 	path('posts/new/', views.PostCreateView.as_view(), name='post-create'),
 	path('posts/<int:pk>/', views.PostDetailView.as_view(), name='post-detail'),
@@ -384,13 +385,6 @@ urlpatterns = [
 	path('posts/<int:pk>/delete/', views.PostDeleteView.as_view(), name='post-delete'),
 ]
 ```
-
-
-
-
-
-
-
 
 <br>
 
