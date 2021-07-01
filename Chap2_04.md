@@ -181,6 +181,7 @@ urlpatterns = [
 	path('posts/<int:post_id>/', views.post_detail, name='post-detail'),
 ]
 ```
+
 <br>
 
 * 클래스 변환 후 (클래스형 뷰)
@@ -202,7 +203,7 @@ class PostDetailView(DetailView):
 urlpatterns = [
 	path('posts/<int:post_id>/', views.PostDetailView.as_view(), name='post-detail'),
 ]
-``
+```
 
 <br>
 
@@ -231,6 +232,7 @@ urlpatterns = [
 	path('posts/<int:post_id>/edit/', views.post_update, name='post-update'),
 ]
 ```
+
 <br>
 
 * 클래스 변환 후 (클래스형 뷰)
@@ -255,7 +257,7 @@ class PostUpdateView(UpdateView):
 urlpatterns = [
 	path('posts/<int:post_id>/edit/', views.PostUpdateView.as_view(), name='post-update'),
 ]
-``
+```
 
 <br>
 
@@ -281,6 +283,7 @@ urlpatterns = [
 	path('posts/<int:post_id>/delete/', views.post_delete, name='post-delete'),
 ]
 ```
+
 <br>
 
 * 클래스 변환 후 (클래스형 뷰)
@@ -305,4 +308,4 @@ class PostDeleteView(DeleteView):
 urlpatterns = [
 	path('posts/<int:post_id>/delete/', views.PostDeleteView.as_view(), name='post-delete'),
 ]
-``
+```
