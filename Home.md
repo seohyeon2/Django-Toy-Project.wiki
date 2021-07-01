@@ -22,7 +22,7 @@
 ### \< Django CRUD \>
 ### [Chapter 01](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_01)
 ### [Chapter 02](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_02)
-### [Chapter 02](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_03)
-### [Chapter 02](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_04)
+### [Chapter 03](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_03)
+### [Chapter 04](https://github.com/seohyeon2/Django-Toy-Project/wiki/Chap2_04)
 
 <br>
