@@ -309,3 +309,120 @@ urlpatterns = [
 	path('posts/<int:post_id>/delete/', views.PostDeleteView.as_view(), name='post-delete'),
 ]
 ```
+
+<br>
+
+-------------------------------------------------------------
+
+<br>
+
+#### 제네릭뷰 더 빠르고 간단하게 바꾸기
+* 파일명과 키워드를 기본값으로 사용하고 있기에 간단하게 바꾸기 가능
+```
+# 프로젝트/posts/views.py
+
+from django.shortcuts import render, redirect, get_object_or_404
+from django.core.paginator import Paginator
+from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+from django.urls import reverse
+from .models import Post
+from .forms import PostForm
+
+def index(request):
+    return redirect('post-list')
+
+
+class PostListView(ListView):
+    # model은 사용할 모델 이름 적어주는 곳
+    model = Post
+    ordering = ['-dt_created']
+    paginate_by = 6
+
+
+class PostDetailView(DetailView):
+    model = Post
+    # pk_url_kwarg = 'post_id' 삭제하려면 urls.py의 <int:post_id> 부분을 <int:pk>로 바꿔주면 됨
+    # context_object_name은 하나의 데이터를 context로 넘겨줄 때 object라는 키워드와 모델명을 소문자로 적은 post라는 키워드가 기본적으로 사용됨
+    # 이미 모델명을 소문자로 적은 context_object_name = 'post' 를 사용하고 있기 때문에 삭제 가능
+
+
+class PostCreateView(CreateView):
+    model = Post
+    form_class = PostForm # CreateView에서 사용할 Form 클래스를 적어줌
+
+    def get_success_url(self):
+        return reverse('post-detail', kwargs={'pk': self.object.id})
+
+
+class PostUpdateView(UpdateView):
+    model = Post
+    form_class = PostForm
+
+    def get_success_url(self):
+        return reverse('post-detail', kwargs={'pk': self.object.id})
+
+
+class PostDeleteView(DeleteView):
+    model = Post
+
+    def get_success_url(self):
+        return reverse('post-list')
+
+-------------------------------------------------------------
+
+# 프로젝트/posts/usrls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+	path('', views.index, name='index'),
+	path('posts/', views.PostListView.as_view(), name='post-list'),
+	path('posts/new/', views.PostCreateView.as_view(), name='post-create'),
+	path('posts/<int:pk>/', views.PostDetailView.as_view(), name='post-detail'),
+	path('posts/<int:pk>/edit/', views.PostUpdateView.as_view(), name='post-update'),
+	path('posts/<int:pk>/delete/', views.PostDeleteView.as_view(), name='post-delete'),
+]
+```
+
+
+
+
+
+
+
+
+<br>
+
+-------------------------------------------------------------
+
+<br>
+
+#### 제네릭뷰(Generic view) 정리
+1️⃣ Base Views    
+* 템플릿을 랜더해서 결과로 돌려주거나 다른 URL로 리디렉션 하는등의 기본적인 기능을 하는 뷰
+* TemplateView, RedirectView가 이에 해당
+* [공식 문서](https://docs.djangoproject.com/en/2.2/ref/class-based-views/base/)
+
+<br>
+
+2️⃣ Display Views    
+* 데이터를 보여주는 기능을 하는 뷰
+* ListView, DetailView가 이에 해당
+* [공식 문서](https://docs.djangoproject.com/en/2.2/ref/class-based-views/generic-display/)
+
+<br>
+
+3️⃣ Edit Views     
+* 데이터 생성, 수정, 삭제등의 기능을 하는 뷰
+* FormView, CreateView, UpdateView, DeleteView가 이에 해당
+* [공식 문서](https://docs.djangoproject.com/en/2.2/ref/class-based-views/generic-editing/)
+
+<br>
+
+4️⃣ Date Views     
+* 날자를 중심으로 데이터를 조회하는 기능을 하는 뷰
+* YearArchiveView, MonthArchiveView, DayArchiveView, TodayArchiveView가 이에 해당
+* [공식 문서](https://docs.djangoproject.com/en/2.2/ref/class-based-views/generic-date-based/)
+
+<br>
